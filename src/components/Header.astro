@@ -1,0 +1,53 @@
+---
+import Icon from "./Icon.astro";
+import Brand from "./Brand.astro";
+import { nav, phones, mainPhone, channels, hours, address } from "../data/site";
+---
+<header class="site-header" data-header data-rec="UX-R001,UX-R006">
+  <div class="container site-header__inner">
+    <Brand />
+    <nav class="site-header__nav" aria-label="Розділи сторінки">
+      <ul role="list">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__contact">
+      <a class="site-header__phone" href={mainPhone.href}>{mainPhone.display}</a>
+      <span class="site-header__hours">{hours.short}</span>
+    </div>
+    <div class="site-header__channels">
+      <a class="icon-btn" href={channels.viber} aria-label={`Написати у Viber ${channels.viberNumber}`}><Icon name="viber" /></a>
+      <a class="icon-btn" href={channels.telegram} aria-label="Написати в Telegram" target="_blank" rel="noopener"><Icon name="telegram" /></a>
+    </div>
+    <a class="icon-btn icon-btn--accent site-header__call" href={mainPhone.href} aria-label={`Подзвонити ${mainPhone.display}`}><Icon name="phone" /></a>
+    <button class="icon-btn site-header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="site-header__burger-open"><Icon name="menu" /></span>
+      <span class="site-header__burger-close"><Icon name="close" /></span>
+      <span class="visually-hidden" data-menu-label>Відкрити меню</span>
+    </button>
+  </div>
+
+  <div class="mmenu" id="mobile-menu" data-menu hidden>
+    <div class="container mmenu__inner">
+      <nav aria-label="Розділи сторінки (меню)">
+        <ul class="mmenu__nav" role="list">
+          {nav.map((item) => <li><a href={item.href} data-menu-link>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <ul class="mmenu__phones" role="list">
+        {phones.map((p) => (
+          <li><a href={p.href}><span class="mmenu__number">{p.display}</span><span class="mmenu__op">{p.operator}</span></a></li>
+        ))}
+      </ul>
+      <div class="mmenu__channels">
+        <a class="btn btn--ghost" href={channels.viber}><Icon name="viber" /> Viber</a>
+        <a class="btn btn--ghost" href={channels.telegram} target="_blank" rel="noopener"><Icon name="telegram" /> Telegram</a>
+      </div>
+      <p class="mmenu__meta">
+        <a href={`mailto:${channels.email}`}>{channels.email}</a><br />
+        {address.city.split(",")[0]}, {address.street}<br />
+        {hours.short}
+      </p>
+    </div>
+  </div>
+</header>

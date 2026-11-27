@@ -1,0 +1,74 @@
+/* Hallmark · shape: custom, bands (dark field / light field) · genre: modern-minimal · theme: custom · job: buy · idea: "Назва вашої машини — найбільше слово на сторінці" · vibe: "точний, впізнаваний, практичний, заводська синява" · paper: #F1F3F6 (field #041551) · accent: #00A6EB · display: Fira Sans Extra Condensed · body: Onest · hero: синє поле, H1 і дзвінок угорі, під ними табло моделей на всю ширину · nav: світла sticky-шапка, знак + вордмарк, якорі, номер і месенджери справа; на телефоні бургер-панель і нижня панель дій · footer: компактний синій з контактами й одним рядком FutureLink · imagery: client photos (пекшоти) · signature: вибрана модель підсвічується в індексі й підставляється у зразок повідомлення менеджеру · axes: light/display-condensed/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P (product photos are small 458 px packshots), shown at their natural size on the surface with multiply, never upscaled or veiled */
+/* Hallmark · answered F4 · .icon-btn--accent is the same call action as .btn--primary, shown only below 768 px where the header has no room for the number (concept.md: круглая кнопка-трубка) */
+/* Hallmark · answered F19 · four weights are the concept's type system: Onest 400/500/600 for text, prices and part numbers, Fira Sans Extra Condensed 800 for display (600 for the model index) — concept.md § Дизайн-система */
+/* Hallmark · answered F20 · «усі 30 моделей» is a link onto its own row on purpose, below the board; it is not a board item */
+/* Hallmark · dismissed 28a · the first lazy image is in #popular, four screens below the fold; the LCP is the H1 text, whose font is preloaded */
+/* Hallmark · dismissed 49 · the call label is wrapped in .nowrap (white-space: nowrap) and .btn is nowrap; checked at 320 px */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+/* Client design tokens — only from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* Colour roles (concept.md § Дизайн-система для FULL) */
+  --color-field: #041551;          /* brand field: hero, delivery, footer */
+  --color-accent: #00A6EB;         /* CTA fill, selected model, focus on field */
+  --color-link: #00709F;           /* accent text on light */
+  --color-bg: #F1F3F6;             /* page paper */
+  --color-surface: #FAFBFC;        /* surfaces, text on field */
+  --color-text: #121A33;
+  --color-text-muted: #4E5770;
+  --color-on-field-muted: #A9B6D6;
+  --color-border: #CDD3DD;
+  --color-accent-ink: var(--color-field); /* text on accent fill, 6.2:1 */
+  --color-on-field: var(--color-surface);
+  --color-on-field-strong: var(--color-border); /* model board on field, 12:1 */
+  --color-field-line: color-mix(in srgb, var(--color-on-field-muted) 28%, var(--color-field));
+  --color-field-hover: color-mix(in srgb, var(--color-surface) 8%, var(--color-field));
+  --color-accent-hover: color-mix(in srgb, var(--color-field) 14%, var(--color-accent));
+  --color-surface-hover: color-mix(in srgb, var(--color-field) 6%, var(--color-surface));
+  --color-scrim: color-mix(in srgb, var(--color-field) 60%, transparent);
+
+  /* Type */
+  --font-display: "Fira Sans Extra Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Scale 390 → 1440: board 44/112 · h1 36/64 · h2 30/44 · h3 22/28 · text 16/18 · small 14/15 */
+  --fs-board: clamp(2.75rem, 1.5rem + 5.1vw, 6.5rem);
+  --fs-h1: clamp(2.25rem, 1.6rem + 2.7vw, 4rem);
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --fs-text: clamp(1rem, 0.95rem + 0.19vw, 1.125rem);
+  --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --fs-fact: clamp(6rem, 2.5rem + 11vw, 12.5rem);
+  --fs-year: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --fs-phone: clamp(1.5rem, 1.3rem + 0.75vw, 2rem);
+  --fs-address: clamp(1.875rem, 1.5rem + 1vw, 2.5rem);
+  --lh-display: 1;
+  --lh-text: 1.55;
+
+  /* Space: rhythm 8 px */
+  --s-1: 0.5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2rem; --s-6: 3rem; --s-8: 4rem; --s-12: 6rem; --s-16: 8rem; --s-20: 10rem;
+  --space: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
+  --section-light: clamp(4.5rem, 2.5rem + 7vw, 10rem);
+  --section-field: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --gutter: 1.5rem;
+  --container: 1280px;
+
+  /* Shape */
+  --radius: 4px;
+  --radius-btn: 6px;
+  --hairline: 1px solid var(--color-border);
+  --tap: 44px;
+  --btn-h: clamp(3.25rem, 3.4rem - 0.1vw, 3.5rem);
+
+  /* Header */
+  --header-h-full: 72px;
+  --header-h-compact: 56px;
+  --header-h: var(--header-h-full);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+}
+@media (max-width: 767px) {
+  :root { --header-h: var(--header-h-compact); --dur: 400ms; }
+}

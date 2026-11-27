@@ -1,0 +1,46 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { boardModels, mainPhone, channels, hours, totalModels } from "../data/site";
+const h1 = "Запчастини ЗАЗ, Daewoo, Chevrolet, Kia та Hyundai із Запоріжжя — по всій Україні";
+---
+<Section id="hero" class="hero field" rec="UX-R001,UX-R007">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 class="hero__title" data-rec="R-SEO02">{h1}</h1>
+      <p class="hero__lede">Замовлення до 12:00 у будні — відправимо того ж дня.</p>
+      <div class="hero__actions" data-rec="UX-R001">
+        <a class="btn btn--primary hero__call" href={mainPhone.href}><Icon name="phone" /> <span class="nowrap">Подзвонити {mainPhone.display}</span></a>
+        <a class="btn btn--on-field" href={channels.viber}><Icon name="viber" /> Viber</a>
+        <a class="btn btn--on-field" href={channels.telegram} target="_blank" rel="noopener"><Icon name="telegram" /> Telegram</a>
+      </div>
+      <p class="hero__hours">Працюємо <span class="nowrap">{hours.short}</span>, <span class="nowrap">{hours.weekend.toLowerCase()}</span></p>
+    </div>
+
+    <div class="hero__search">
+      <label class="search__label" for="hero-search">Пошук за назвою або артикулом</label>
+      <div class="search__row">
+        <input class="search__input" id="hero-search" type="search" placeholder="Назва або артикул" disabled aria-describedby="search-hint" />
+        <FutureLink note="Пошук з'явиться в повній версії сайту" class="search__btn">Знайти</FutureLink>
+      </div>
+      <p class="search__hint" id="search-hint">Поки що назвіть деталь або номер менеджеру: <a href={mainPhone.href} class="nowrap">{mainPhone.display}</a></p>
+    </div>
+
+    <div class="board" data-rec="UX-R002">
+      <p class="board__label" id="board-label">Оберіть свою модель — менеджер підбере деталь</p>
+      <ul class="board__list" role="list" aria-labelledby="board-label">
+        {boardModels.map((m, i) => (
+          <li class="board__item" style={`--i:${i}`}>
+            <a class="board__model" href="#pidbir" data-pick={m}>
+              <span class="board__word">{m}</span>
+            </a>
+          </li>
+        ))}
+        <li class="board__item board__item--all" style={`--i:${boardModels.length}`}>
+          <a class="board__all" href="#models"><span>усі {totalModels} моделей</span> <Icon name="down" size={28} /></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</Section>

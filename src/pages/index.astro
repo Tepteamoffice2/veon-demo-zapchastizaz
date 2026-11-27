@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Models from "../components/Models.astro";
+import Pidbir from "../components/Pidbir.astro";
+import Popular from "../components/Popular.astro";
+import Delivery from "../components/Delivery.astro";
+import About from "../components/About.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { phones, channels } from "../data/site";
+
+const title = "Запчастини ЗАЗ, Daewoo, Chevrolet — Запчасти ЗАЗ";
+const description = "Запчастини для Ланос, Сенс, Таврія, Авео, Лачетті та Kia/Hyundai. Власний склад у Запоріжжі, замовлення до 12:00 — відправка того ж дня по Україні.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AutoPartsStore",
+  name: "Запчасти ЗАЗ",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Космічна, 119",
+    addressLocality: "Запоріжжя",
+    postalCode: "69050",
+    addressCountry: "UA",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 47.788879, longitude: 35.21843 },
+  telephone: phones.map((p) => p.href.replace("tel:", "")),
+  email: channels.email,
+  openingHours: "Mo-Fr 09:00-17:00",
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Models />
+  <Pidbir />
+  <Popular />
+  <Delivery />
+  <About />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+  <script src="../scripts/home.ts"></script>
+</Base>

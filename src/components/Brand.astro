@@ -1,0 +1,16 @@
+---
+import { brand } from "../data/site";
+import { asset } from "../lib/asset";
+interface Props { variant?: "light" | "field"; }
+const { variant = "light" } = Astro.props;
+---
+<a class:list={["brand", `brand--${variant}`]} href="#top" aria-label={`${brand.name} — на початок сторінки`}>
+  <picture>
+    <source srcset={asset("img/logo-z.webp")} type="image/webp" />
+    <img src={asset("img/logo-z.png")} alt="" width="71" height="90" class="brand__mark" />
+  </picture>
+  <span class="brand__text">
+    <span class="brand__name">{brand.name}</span>
+    <span class="brand__tag">{brand.tagline}</span>
+  </span>
+</a>

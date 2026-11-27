@@ -1,0 +1,40 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { phones, channels, hours, address } from "../data/site";
+---
+<Section id="contacts" class="contacts light" rec="UX-R009">
+  <div class="container">
+    <h2 class="contacts__title">Контакти, склад і самовивіз у Запоріжжі</h2>
+    <div class="contacts__grid">
+      <div class="contacts__reach">
+        <ul class="phones" role="list">
+          {phones.map((p) => (
+            <li>
+              <a class="phone" href={p.href}>
+                <span class="phone__number">{p.display}</span>
+                <span class="phone__op">{p.operator}{p.extra && <><br />{p.extra}</>}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul class="channels" role="list">
+          <li><a class="channel" href={channels.viber}><Icon name="viber" /> <span>Viber {channels.viberNumber}, лише повідомлення</span></a></li>
+          <li><a class="channel" href={channels.telegram} target="_blank" rel="noopener"><Icon name="telegram" /> <span>Telegram @zapchastizaz</span></a></li>
+          <li><a class="channel" href={`mailto:${channels.email}`}><Icon name="mail" /> <span>{channels.email}</span></a></li>
+        </ul>
+      </div>
+
+      <div class="contacts__visit">
+        <address class="place">
+          <span class="place__street">{address.street}</span>
+          <span class="place__city">{address.city}</span>
+        </address>
+        <p class="contacts__landmarks">{address.landmarks}</p>
+        <p class="contacts__hours"><strong>{hours.short}</strong>, {hours.weekend.toLowerCase()}</p>
+        <p class="contacts__pickup">{address.pickup}</p>
+        <a class="btn btn--ghost" href={address.map} target="_blank" rel="noopener"><Icon name="route" /> Маршрут на карті</a>
+      </div>
+    </div>
+  </div>
+</Section>

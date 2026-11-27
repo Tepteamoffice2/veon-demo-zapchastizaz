@@ -1,0 +1,25 @@
+---
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { mainPhone, channels, footerLinks, note, hours } from "../data/site";
+---
+<footer class="site-footer field" data-rec="UX-R013">
+  <div class="container site-footer__inner">
+    <div class="site-footer__top">
+      <Brand variant="field" />
+      <div class="site-footer__reach">
+        <a class="site-footer__phone" href={mainPhone.href}>{mainPhone.display}</a>
+        <span class="site-footer__hours">{hours.short}</span>
+      </div>
+      <div class="site-footer__channels">
+        <a class="btn btn--on-field btn--small" href={channels.viber}><Icon name="viber" size={20} /> Viber</a>
+        <a class="btn btn--on-field btn--small" href={channels.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} /> Telegram</a>
+      </div>
+    </div>
+    <ul class="site-footer__links" role="list">
+      {footerLinks.map((l) => <li><FutureLink note={note.future}>{l}</FutureLink></li>)}
+    </ul>
+    <p class="site-footer__copy">© 2006–2026 Запчасти ЗАЗ</p>
+  </div>
+</footer>

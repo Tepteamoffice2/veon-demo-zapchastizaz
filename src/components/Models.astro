@@ -1,0 +1,39 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { groups, categories, note, totalModels } from "../data/site";
+---
+<Section id="models" class="models light" rec="UX-R002">
+  <div class="container">
+    <div class="section-head">
+      <h2>Запчастини для {totalModels} моделей</h2>
+      <p class="section-head__lede">{totalModels} моделей у трьох групах. Основа магазину — ЗАЗ, Daewoo і Chevrolet, поруч Kia та Hyundai.</p>
+    </div>
+
+    <div class="models__grid">
+      {groups.map((g, i) => (
+        <details class:list={["group", `group--${i}`]} data-group open>
+          <summary class="group__head">
+            <h3 class="group__brand">{g.brand}</h3>
+            <span class="group__count">{g.models.length} моделей</span>
+          </summary>
+          <ul class="group__list" role="list">
+            {g.models.map((m) => (
+              <li class="group__item" data-model-item={m}>
+                <FutureLink note={note.future} class="group__model">{m}</FutureLink>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+
+    <div class="cats">
+      <h3 class="cats__title">Також у магазині</h3>
+      <ul class="cats__list" role="list">
+        {categories.map((c) => <li><FutureLink note={note.future} class="cats__item">{c}</FutureLink></li>)}
+        <li><FutureLink note={note.future} class="cats__item cats__item--all">Увесь каталог</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</Section>

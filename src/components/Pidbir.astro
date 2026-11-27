@@ -1,0 +1,50 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { groups, channels, mainPhone, boardModels } from "../data/site";
+const defaultModel = boardModels[0];
+---
+<Section id="pidbir" class="pidbir light" rec="UX-R003">
+  <div class="container pidbir__grid">
+    <div class="pidbir__intro">
+      <h2>Не впевнені, що деталь підійде? Напишіть менеджеру</h2>
+      <p class="pidbir__lede">Менеджер звірить сумісність і назве номер деталі для вашої машини.</p>
+      <h3 class="pidbir__subtitle">Що надіслати</h3>
+      <ol class="pidbir__steps">
+        <li>Модель авто</li>
+        <li>Рік випуску</li>
+        <li>Двигун</li>
+        <li>Номер деталі або фото</li>
+      </ol>
+    </div>
+
+    <div class="pidbir__message">
+      <p class="pidbir__label" id="msg-label">Приклад повідомлення</p>
+      <p class="bubble" data-copy-source aria-labelledby="msg-label">
+        <strong class="bubble__model" data-msg-model>{defaultModel}</strong>, 2008, 1.5, амортизатор передній — фото додаю
+      </p>
+
+      <div class="pidbir__tools js-only">
+        <label class="pidbir__select">
+          <span>Ваша модель</span>
+          <select data-model-select>
+            {groups.map((g) => (
+              <optgroup label={g.brand}>
+                {g.models.map((m) => <option value={m} selected={m === defaultModel}>{m}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <button class="btn btn--ghost btn--small" type="button" data-copy><Icon name="copy" size={20} /> Скопіювати текст</button>
+      </div>
+      <p class="pidbir__status" data-copy-status role="status" aria-live="polite"></p>
+
+      <div class="pidbir__actions">
+        <a class="btn btn--ghost" href={channels.viber}><Icon name="viber" /> Viber</a>
+        <a class="btn btn--ghost" href={channels.telegram} target="_blank" rel="noopener"><Icon name="telegram" /> Telegram</a>
+        <a class="btn btn--ghost" href={mainPhone.href}><Icon name="phone" /> Подзвонити</a>
+      </div>
+      <p class="pidbir__note">У Viber {channels.viberNumber} — лише повідомлення, дзвінки там не приймаємо.</p>
+    </div>
+  </div>
+</Section>

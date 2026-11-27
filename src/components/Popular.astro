@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { products, pricesDate, note } from "../data/site";
+import { asset } from "../lib/asset";
+---
+<Section id="popular" class="popular light" rec="UX-R005">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <h2>Популярні запчастини в наявності</h2>
+        <p class="section-head__lede">Ціни й наявність — на {pricesDate}, уточнюйте в менеджера.</p>
+      </div>
+      <FutureLink note={note.future} class="popular__all">Усі товари</FutureLink>
+    </div>
+
+    <ul class="popular__grid" role="list">
+      {products.map((p, i) => (
+        <li class:list={["product", i === 0 && "product--wide"]}>
+          <article class="product__inner" aria-labelledby={`p-${p.img}`}>
+            <picture class="product__media">
+              <source type="image/webp" srcset={`${asset(`img/${p.img}-240.webp`)} 240w, ${asset(`img/${p.img}-458.webp`)} 458w`} sizes={i === 0 ? "(min-width: 1024px) 420px, 70vw" : "(min-width: 1024px) 240px, 60vw"} />
+              <img src={asset(`img/${p.img}-458.jpg`)} alt={p.name} width="458" height="458" loading="lazy" decoding="async" />
+            </picture>
+            <div class="product__body">
+              <h3 class="product__title" id={`p-${p.img}`}>
+                <span class="product__number">{p.number}</span>
+                <span class="product__name">{p.name}</span>
+              </h3>
+              <p class="product__tag">Розділ каталогу: {p.tag}</p>
+              <div class="product__foot">
+                <p class="product__price">{p.price}</p>
+                <FutureLink note={note.future} class="product__buy">Купити</FutureLink>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

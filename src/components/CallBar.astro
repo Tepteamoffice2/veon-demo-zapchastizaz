@@ -1,0 +1,9 @@
+---
+import Icon from "./Icon.astro";
+import { mainPhone, channels } from "../data/site";
+---
+<nav class="callbar" data-callbar aria-label="Швидкий зв'язок" data-rec="UX-R001">
+  <a class="callbar__call" href={mainPhone.href}><Icon name="phone" /> Подзвонити</a>
+  <a class="callbar__alt" href={channels.viber}><Icon name="viber" /> Viber</a>
+  <a class="callbar__alt" href={channels.telegram} target="_blank" rel="noopener"><Icon name="telegram" /> Telegram</a>
+</nav>

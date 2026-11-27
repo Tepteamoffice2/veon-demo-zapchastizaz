@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { note } from "../data/site";
+---
+<Section id="delivery" class="delivery field" rec="UX-R008">
+  <div class="container">
+    <h2 class="delivery__title">Відправка того ж дня, доставка по всій Україні</h2>
+    <div class="delivery__grid">
+      <div class="delivery__fact" data-reveal>
+        <p class="delivery__time">12:00</p>
+        <p class="delivery__caption">Замовлення до цього часу в будні відправляємо того ж дня.</p>
+      </div>
+
+      <div class="delivery__col">
+        <h3>Доставка</h3>
+        <dl class="facts">
+          <div><dt>Нова Пошта</dt><dd>1–3 дні: відділення, поштомат або адресна доставка</dd></div>
+          <div><dt>Делівері</dt><dd>1–4 дні, до відділення</dd></div>
+          <div><dt>Самовивіз</dt><dd>Запоріжжя, вул. Космічна, 119 — після погодження з менеджером</dd></div>
+        </dl>
+        <FutureLink note={note.future} class="delivery__more">Доставка за межі України</FutureLink>
+      </div>
+
+      <div class="delivery__col">
+        <h3>Оплата</h3>
+        <dl class="facts">
+          <div><dt>Накладений платіж</dt><dd>20 грн + 2 %, замовлення від 200 грн; габаритні деталі — за передоплатою</dd></div>
+          <div><dt>Картка</dt><dd>Visa, Mastercard через LiqPay</dd></div>
+          <div><dt>Частинами</dt><dd>Monobank, ПриватБанк, A-Bank, Sense Bank, ПУМБ</dd></div>
+          <div><dt>Юрособам</dt><dd>Рахунок з ПДВ, ціна +4 %</dd></div>
+          <div><dt>Готівка</dt><dd>При самовивозі</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</Section>
